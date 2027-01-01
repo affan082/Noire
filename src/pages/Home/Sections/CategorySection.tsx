@@ -7,13 +7,13 @@ const featuredTiles = [
   {
     label: 'Outerwear',
     to: '/shop/men/clothing/coats',
-    image: '/assets/categories/cat-outerwear.svg',
+    image: '/assets/categories/cat-outerwear.png',
   },
-  { label: 'Tops & Knits', to: '/shop/women/tops', image: '/assets/categories/cat-tops.svg' },
-  { label: 'Bottoms', to: '/shop/men/bottoms', image: '/assets/categories/cat-bottoms.svg' },
-  { label: 'Dresses', to: '/shop/women/dresses', image: '/assets/categories/cat-dresses.svg' },
-  { label: 'Footwear', to: '/shop/men/footwear', image: '/assets/categories/cat-footwear.svg' },
-  { label: 'Accessories', to: '/accessories', image: '/assets/categories/cat-accessories.svg' },
+  { label: 'Tops & Knits', to: '/shop/women/tops', image: '/assets/categories/cat-tops.png' },
+  { label: 'Bottoms', to: '/shop/men/bottoms', image: '/assets/categories/cat-bottoms.png' },
+  { label: 'Dresses', to: '/shop/women/dresses', image: '/assets/categories/cat-dresses.png' },
+  { label: 'Footwear', to: '/shop/men/footwear', image: '/assets/categories/cat-footwear.png' },
+  { label: 'Accessories', to: '/accessories', image: '/assets/categories/cat-accessories.png' },
 ];
 
 export const CategorySection = () => (

@@ -145,10 +145,16 @@ export const ProductDetails = () => {
     );
   }
 
-  const galleryImages =
+  const baseImages =
     product.images && product.images.length > 0
       ? product.images
       : [{ url: product.mainImage, alt: product.name }];
+
+  const colorImage = product.colorImages?.[selectedColor];
+
+  const galleryImages = colorImage
+    ? [{ url: colorImage, alt: `${product.name} in ${selectedColor}` }, ...baseImages.slice(1)]
+    : baseImages;
 
   return (
     <PageWrapper>
@@ -167,8 +173,11 @@ export const ProductDetails = () => {
 
           <Row className="g-4 g-lg-5 align-items-start">
             <Col xs={12} lg={6}>
-              {/* NOTE: Color selection intentionally does NOT swap images per Section 10.2 */}
-              <ProductGallery images={galleryImages} productName={product.name} />
+              <ProductGallery
+                key={selectedColor}
+                images={galleryImages}
+                productName={product.name}
+              />
             </Col>
 
             <Col xs={12} lg={6}>
@@ -182,10 +191,13 @@ export const ProductDetails = () => {
                 <h1 className="noire-pdp__title">{product.name}</h1>
 
                 <div className="noire-pdp__meta-row">
-                  {product.sku && <span className="font-mono-meta text-muted-noire">SKU: {product.sku}</span>}
+                  {product.sku && (
+                    <span className="font-mono-meta text-muted-noire">SKU: {product.sku}</span>
+                  )}
                   {typeof product.rating === 'number' && (
                     <span className="noire-pdp__rating">
-                      <BsStarFill size={12} /> {product.rating.toFixed(1)} ({product.reviewCount ?? reviews.length})
+                      <BsStarFill size={12} /> {product.rating.toFixed(1)} (
+                      {product.reviewCount ?? reviews.length})
                     </span>
                   )}
                 </div>
@@ -238,7 +250,7 @@ export const ProductDetails = () => {
                   >
                     Buy Now
                   </Button>
-                  <WishlistButton productId={product.id} size="md" label />
+                  <WishlistButton productId={product.id} color={selectedColor} size="md" label />
                 </div>
 
                 {addedBanner && (
@@ -254,7 +266,10 @@ export const ProductDetails = () => {
                   </div>
                   <div className="noire-pdp__perk">
                     <BsShieldCheck size={17} />
-                    <span>14-day unworn returns &amp; size exchanges. <Link to="/size-guide">Size Guide</Link></span>
+                    <span>
+                      14-day unworn returns &amp; size exchanges.{' '}
+                      <Link to="/size-guide">Size Guide</Link>
+                    </span>
                   </div>
                 </div>
 
@@ -272,7 +287,9 @@ export const ProductDetails = () => {
                           ))}
                         </ul>
                       ) : (
-                        <p>Minimalist tailoring crafted in NOIRE&apos;s signature monochrome palette.</p>
+                        <p>
+                          Minimalist tailoring crafted in NOIRE&apos;s signature monochrome palette.
+                        </p>
                       )}
                     </Accordion.Body>
                   </Accordion.Item>
@@ -280,8 +297,8 @@ export const ProductDetails = () => {
                     <Accordion.Header>Delivery &amp; Returns</Accordion.Header>
                     <Accordion.Body>
                       <p>
-                        Standard delivery within 2–5 business days across Lahore, Karachi, Islamabad,
-                        and nationwide. Simulated checkout only during frontend preview.
+                        Standard delivery within 2–5 business days across Lahore, Karachi,
+                        Islamabad, and nationwide. Simulated checkout only during frontend preview.
                       </p>
                     </Accordion.Body>
                   </Accordion.Item>
@@ -303,7 +320,9 @@ export const ProductDetails = () => {
                       <div key={rev.id} className="noire-pdp__review-card">
                         <div className="d-flex justify-content-between align-items-center mb-2">
                           <strong>{rev.userDisplayName}</strong>
-                          <span className="font-mono-meta text-muted-noire">{formatDate(rev.createdAt)}</span>
+                          <span className="font-mono-meta text-muted-noire">
+                            {formatDate(rev.createdAt)}
+                          </span>
                         </div>
                         <div className="d-flex gap-1 mb-2">
                           {Array.from({ length: rev.rating }).map((_, i) => (

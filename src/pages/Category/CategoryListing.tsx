@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Col, Container, Pagination, Row } from 'react-bootstrap';
 import { BsSliders } from 'react-icons/bs';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { Breadcrumbs, type BreadcrumbItem } from '../../components/common/Breadcrumbs';
 import { Button } from '../../components/common/Button';
 import { Drawer } from '../../components/common/Drawer';
@@ -103,13 +103,13 @@ export const CategoryListing = ({
 
   useDocumentTitle(heading);
 
-  const subcategories = useMemo(() => {
-    if (!activeDept) return [];
-    if (catObj) {
-      return categories.filter((c) => c.parentId === catObj.id && c.isActive);
-    }
-    return categories.filter((c) => c.department === activeDept && !c.parentId && c.isActive);
-  }, [activeDept, catObj, categories]);
+  // const subcategories = useMemo(() => {
+  //   if (!activeDept) return [];
+  //   if (catObj) {
+  //     return categories.filter((c) => c.parentId === catObj.id && c.isActive);
+  //   }
+  //   return categories.filter((c) => c.department === activeDept && !c.parentId && c.isActive);
+  // }, [activeDept, catObj, categories]);
 
   const { products, total, totalPages, loading } = useProducts({
     filters,
@@ -151,7 +151,7 @@ export const CategoryListing = ({
             </div>
           </section>
 
-          {subcategories.length > 0 && (
+          {/* {subcategories.length > 0 && (
             <div className="noire-listing__subcats">
               {subcategories.map((sub) => (
                 <Link
@@ -167,7 +167,7 @@ export const CategoryListing = ({
                 </Link>
               ))}
             </div>
-          )}
+          )} */}
 
           <Row className="g-4 mt-1">
             <Col lg={3} className="d-none d-lg-block">

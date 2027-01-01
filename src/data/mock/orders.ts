@@ -30,7 +30,7 @@ export const mockOrders: Order[] = [
           id: 'prod-a-02',
           name: 'Shield Acetate Sunglasses',
           slug: 'shield-acetate-sunglasses',
-          mainImage: '/assets/products/accessories/acc-sunglasses.svg',
+          mainImage: '/assets/products/accessories/acc-sunglasses.jpg',
           sku: 'NR-A-EW-02',
           departmentId: 'accessories',
         },

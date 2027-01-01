@@ -4,6 +4,7 @@ import type { CartItem, CartTotals } from '../interfaces/CartInterface';
 import type { Product } from '../interfaces/ProductInterface';
 import { cartService } from '../services/cartService';
 import { couponService } from '../services/couponService';
+import { getProductImage } from '../utils/getProductImage';
 
 interface CartContextValue {
   items: CartItem[];
@@ -82,7 +83,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
             id: product.id,
             name: product.name,
             slug: product.slug,
-            mainImage: product.mainImage,
+            mainImage: getProductImage(product, color),
             sku: product.sku,
             departmentId: product.departmentId,
           },
@@ -104,7 +105,9 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       return;
     }
     setItems((prev) =>
-      prev.map((i) => (i.id === itemId ? { ...i, quantity, lineTotal: quantity * i.unitPrice } : i)),
+      prev.map((i) =>
+        i.id === itemId ? { ...i, quantity, lineTotal: quantity * i.unitPrice } : i,
+      ),
     );
   }, []);
 

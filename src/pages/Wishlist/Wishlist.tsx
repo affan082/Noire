@@ -13,11 +13,12 @@ import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { useWishlist } from '../../hooks/useWishlist';
 import type { Product } from '../../interfaces/ProductInterface';
 import { productService } from '../../services/productService';
+import { getProductImage } from '../../utils/getProductImage';
 import './wishlist.css';
 
 export const Wishlist = () => {
   useDocumentTitle('Wishlist');
-  const { productIds, removeFromWishlist } = useWishlist();
+  const { productIds, colors, removeFromWishlist } = useWishlist();
   const { addItem, openMiniCart } = useCart();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
@@ -43,7 +44,7 @@ export const Wishlist = () => {
       const match = product.variants?.find((v) => v.size === s);
       return !match || match.isAvailable;
     });
-    addItem(product, { size: firstAvailableSize, quantity: 1 });
+    addItem(product, { size: firstAvailableSize, color: colors[product.id], quantity: 1 });
     removeFromWishlist(product.id);
     openMiniCart();
   };
@@ -65,7 +66,10 @@ export const Wishlist = () => {
                 <Col key={product.id} xs={6} md={4} lg={3}>
                   <div className="noire-wl-card">
                     <Link to={`/products/${product.slug}`} className="noire-wl-card__media">
-                      <SafeImage src={product.mainImage} alt={product.name} />
+                      <SafeImage
+                        src={getProductImage(product, colors[product.id])}
+                        alt={product.name}
+                      />
                     </Link>
                     <div className="noire-wl-card__body">
                       <Link to={`/products/${product.slug}`} className="noire-wl-card__title">

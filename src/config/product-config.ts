@@ -4,7 +4,6 @@ export const productConfig = {
     { name: 'Obsidian Black', hex: '#111111' },
     { name: 'Charcoal', hex: '#3a3d40' },
     { name: 'Cool Ash', hex: '#b7babf' },
-    { name: 'Bone White', hex: '#f0f1f3' },
   ],
   sortOptions: [
     { value: 'featured', label: 'Featured' },

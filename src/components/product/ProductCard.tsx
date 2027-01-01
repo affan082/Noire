@@ -14,7 +14,11 @@ export const ProductCard = ({ product }: { product: Product }) => {
     <article className="noire-product-card">
       <div className="noire-product-card__media-wrap">
         <Link to={`/products/${product.slug}`} className="noire-product-card__media-link">
-          <SafeImage src={product.mainImage} alt={product.name} className="noire-product-card__img" />
+          <SafeImage
+            src={product.mainImage}
+            alt={product.name}
+            className="noire-product-card__img"
+          />
         </Link>
 
         <div className="noire-product-card__badges">

@@ -1,5 +1,5 @@
 import { Accordion, Form, Stack } from 'react-bootstrap';
-import { productConfig } from '../../config/product-config';
+// import { productConfig } from '../../config/product-config';
 import type { Category } from '../../interfaces/CategoryInterface';
 import type { Department } from '../../interfaces/DepartmentInterface';
 import type { ProductFilters as ProductFiltersType } from '../../interfaces/FiltersInterface';
@@ -47,7 +47,12 @@ export const ProductFilters = ({
         )}
       </div>
 
-      <Accordion defaultActiveKey={['0', '1', '2', '3', '4']} alwaysOpen flush className="noire-filters__acc">
+      <Accordion
+        defaultActiveKey={['0', '1', '2', '3', '4']}
+        alwaysOpen
+        flush
+        className="noire-filters__acc"
+      >
         <Accordion.Item eventKey="0">
           <Accordion.Header>Department</Accordion.Header>
           <Accordion.Body>
@@ -117,7 +122,7 @@ export const ProductFilters = ({
           </Accordion.Body>
         </Accordion.Item>
 
-        <Accordion.Item eventKey="3">
+        {/* <Accordion.Item eventKey="3">
           <Accordion.Header>Size</Accordion.Header>
           <Accordion.Body>
             <div className="noire-filters__pills">
@@ -138,9 +143,9 @@ export const ProductFilters = ({
               })}
             </div>
           </Accordion.Body>
-        </Accordion.Item>
+        </Accordion.Item> */}
 
-        <Accordion.Item eventKey="4">
+        {/* <Accordion.Item eventKey="4">
           <Accordion.Header>Color</Accordion.Header>
           <Accordion.Body>
             <Stack gap={2}>
@@ -166,7 +171,7 @@ export const ProductFilters = ({
               })}
             </Stack>
           </Accordion.Body>
-        </Accordion.Item>
+        </Accordion.Item> */}
       </Accordion>
 
       {hasActive && (

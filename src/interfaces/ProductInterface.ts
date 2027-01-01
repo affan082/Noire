@@ -24,6 +24,7 @@ export interface Product {
   images?: ProductImage[];
   /** Normalized from requirements field "Main Image" — map backend thumbnail here */
   mainImage: string;
+  colorImages?: Record<string, string>;
   variants?: import('./ProductVariantInterface').ProductVariant[];
   colors?: ProductColor[];
   sizes?: string[];

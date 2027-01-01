@@ -4,11 +4,17 @@ import './wishlist-button.css';
 
 interface WishlistButtonProps {
   productId: string;
+  color?: string;
   size?: 'sm' | 'md';
   label?: boolean;
 }
 
-export const WishlistButton = ({ productId, size = 'sm', label = false }: WishlistButtonProps) => {
+export const WishlistButton = ({
+  productId,
+  color,
+  size = 'sm',
+  label = false,
+}: WishlistButtonProps) => {
   const { isInWishlist, toggleWishlist } = useWishlist();
   const active = isInWishlist(productId);
 
@@ -21,10 +27,14 @@ export const WishlistButton = ({ productId, size = 'sm', label = false }: Wishli
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();
-        toggleWishlist(productId);
+        toggleWishlist(productId, color);
       }}
     >
-      {active ? <BsHeartFill size={size === 'sm' ? 14 : 17} /> : <BsHeart size={size === 'sm' ? 14 : 17} />}
+      {active ? (
+        <BsHeartFill size={size === 'sm' ? 14 : 17} />
+      ) : (
+        <BsHeart size={size === 'sm' ? 14 : 17} />
+      )}
       {label && <span>{active ? 'Saved' : 'Save'}</span>}
     </button>
   );
