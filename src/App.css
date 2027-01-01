@@ -1,0 +1,4 @@
+/* Minimal app-shell wrapper only — global tokens live in src/global/ */
+.noire-app-root {
+  min-height: 100vh;
+}

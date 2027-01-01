@@ -1,0 +1,9 @@
+.noire-spinner {
+  padding: var(--space-7) var(--space-4);
+}
+
+.noire-spinner__ring {
+  color: var(--color-accent);
+  width: 1.8rem;
+  height: 1.8rem;
+}

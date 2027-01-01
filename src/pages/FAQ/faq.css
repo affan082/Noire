@@ -1,0 +1,18 @@
+.noire-faq {
+  max-width: 780px;
+}
+
+.noire-faq .accordion-item {
+  background-color: var(--color-surface);
+  border-color: var(--color-border-subtle);
+  margin-bottom: 0.6rem;
+  border-radius: var(--radius-md) !important;
+  overflow: hidden;
+}
+
+.noire-faq .accordion-button {
+  background-color: transparent;
+  color: var(--color-accent);
+  font-weight: 700;
+  box-shadow: none;
+}

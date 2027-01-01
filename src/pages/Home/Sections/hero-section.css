@@ -1,0 +1,225 @@
+.noire-hero {
+  position: relative;
+  min-height: calc(100svh - var(--announcement-height));
+  height: calc(100svh - var(--announcement-height));
+  max-height: 980px;
+  min-height: 580px;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--color-hero-start) 0%, var(--color-hero-mid) 48%, var(--color-hero-end) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+.noire-hero__wordmark-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2; 
+  pointer-events: none;
+  padding-inline: 2vw;
+}
+
+.noire-hero__wordmark {
+  font-family: var(--font-heading);
+ 
+  font-size: clamp(4.8rem, 23vw, 22rem);
+  font-weight: 900;
+  /* letter-spacing: -0.0em; */
+  line-height: 0.88;
+  color: var(--color-accent);
+  user-select: none;
+  text-align: center;
+}
+
+/* Blend light grey studio photo seamlessly into the hero grey gradient */
+.noire-hero__model {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  pointer-events: none;
+}
+
+.noire-hero__model--bg {
+  z-index: 1;
+  filter: contrast(1.07) brightness(1.13);
+  mix-blend-mode: multiply;
+}
+
+.noire-hero__model--front {
+  z-index: 3;
+  /* opacity: 0.8; */
+  /* the faint light edge separates the black coat from the black letters */
+  filter: contrast(1.07) brightness(1.05) drop-shadow(0 0 2px rgba(255, 255, 255, 0.45));
+}
+
+.noire-hero__overlay {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: clamp(6.5rem, 12vh, 8.5rem);
+  padding-bottom: clamp(1.5rem, 4vh, 2.75rem);
+}
+
+.noire-hero__tagline {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  max-width: 180px;
+}
+
+.noire-hero__tagline-text {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  line-height: 1.65;
+  color: var(--color-accent);
+}
+
+.noire-hero__rule {
+  display: block;
+  width: 34px;
+  height: 1.5px;
+  background-color: var(--color-accent);
+}
+
+.noire-hero__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.noire-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.noire-hero__btn {
+  padding: 0.78rem 1.75rem;
+}
+
+.noire-hero__link {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  border-bottom: 1.5px solid var(--color-accent);
+  padding-bottom: 0.2rem;
+  transition: opacity var(--transition-fast);
+}
+
+.noire-hero__link:hover {
+  opacity: 0.65;
+}
+
+.noire-hero__collection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  line-height: 1.6;
+  color: var(--color-accent);
+}
+
+.noire-hero__rule--right {
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 767.98px) {
+  .noire-hero {
+    min-height: 540px;
+    height: 82svh;
+  }
+
+  .noire-hero__model {
+    object-position: center 15%;
+  }
+
+  .noire-hero__tagline {
+    max-width: 140px;
+  }
+
+  .noire-hero__tagline-text,
+  .noire-hero__collection {
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+  }
+
+  .noire-hero__btn {
+    padding: 0.65rem 1.25rem;
+  }
+}
+
+
+/* ---------- Loading animation ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .noire-hero__model {
+    animation: noire-zoom 2.1s cubic-bezier(.2,.7,.2,1) both;
+  }
+
+  .noire-hero__wordmark {
+    display: inline-block;
+    animation: noire-rise 1.6s cubic-bezier(.2,.8,.2,1) .4s both;
+  }
+
+  .noire-hero__tagline,
+  .noire-hero__bottom {
+    animation: noire-fade .8s ease-out 1.1s both;
+  }
+
+  /* ---------- Scroll animation ---------- */
+  .noire-hero__wordmark-wrap {
+    translate: 0 calc(var(--hero-scroll, 0) * 45%);
+  }
+}
+
+@keyframes noire-zoom {
+  from { scale: 1.7; }
+  to   { scale: 1; }
+}
+
+@keyframes noire-rise {
+  from { opacity: 0; translate: 0 70%; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes noire-fade {
+  from { opacity: 0; translate: 0 16%; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+
+
+.noire-hero__model--front {
+  --model-offset: 40px;
+  top: var(--model-offset);
+  height: calc(100% - var(--model-offset));
+  object-position: center top;
+}
+
+@media (max-width: 767.98px) {
+  .noire-hero__model--front {
+    --model-offset: 56px;
+    object-position: center top;
+  }
+}

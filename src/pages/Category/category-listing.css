@@ -1,0 +1,112 @@
+.noire-listing__banner {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 210px;
+  display: flex;
+  align-items: flex-end;
+  border: 1px solid var(--color-border-subtle);
+  margin-bottom: var(--space-4);
+}
+
+.noire-listing__banner-img {
+  position: absolute;
+  inset: 0;
+  object-position: center 25%;
+}
+
+.noire-listing__banner-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(17, 17, 17, 0.84) 0%, rgba(17, 17, 17, 0.32) 100%);
+}
+
+.noire-listing__banner-content {
+  position: relative;
+  z-index: 2;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  max-width: 600px;
+}
+
+.noire-listing__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(245, 246, 247, 0.76);
+}
+
+.noire-listing__title {
+  font-size: clamp(1.85rem, 4vw, 2.9rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--color-text-inverse);
+  margin-block: 0.25rem 0.45rem;
+}
+
+.noire-listing__desc {
+  color: rgba(245, 246, 247, 0.84);
+  font-size: 0.92rem;
+}
+
+.noire-listing__subcats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: var(--space-3);
+}
+
+.noire-listing__subcat-pill {
+  padding: 0.42rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-subtle);
+  background-color: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  transition: all var(--transition-fast);
+}
+
+.noire-listing__subcat-pill:hover,
+.noire-listing__subcat-pill.is-active {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+
+.noire-listing__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.noire-listing__pagination {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.noire-bs-pagination .page-link {
+  border-radius: var(--radius-pill) !important;
+  margin-inline: 0.2rem;
+  border-color: var(--color-border-subtle);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.noire-bs-pagination .page-item.active .page-link {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-text-inverse);
+}

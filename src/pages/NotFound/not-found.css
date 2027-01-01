@@ -1,0 +1,16 @@
+.noire-404 {
+  max-width: 520px;
+  margin-inline: auto;
+  text-align: center;
+  padding: var(--space-7) var(--space-4);
+}
+
+.noire-404__code {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: clamp(4.5rem, 14vw, 8rem);
+  font-weight: 900;
+  line-height: 0.9;
+  color: var(--color-accent);
+  margin-bottom: var(--space-3);
+}

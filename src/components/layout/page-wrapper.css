@@ -1,0 +1,10 @@
+.noire-page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+
+.noire-page-wrapper__main {
+  flex: 1;
+}

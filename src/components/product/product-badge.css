@@ -1,0 +1,25 @@
+.noire-product-badge {
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.62rem;
+}
+
+.noire-product-badge--dark {
+  background-color: var(--color-accent) !important;
+  color: var(--color-text-inverse);
+}
+
+.noire-product-badge--sale {
+  background-color: var(--color-primary) !important;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.noire-product-badge--muted {
+  background-color: var(--color-secondary) !important;
+  color: var(--color-accent);
+}

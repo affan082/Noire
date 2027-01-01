@@ -1,0 +1,45 @@
+.noire-lookbook {
+  padding-block: var(--space-6);
+}
+
+.noire-lookbook__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 100%;
+}
+
+.noire-lookbook__media {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border-subtle);
+  background-color: #dde0e3;
+}
+
+.noire-lookbook__media img {
+  transition: transform var(--transition-slow);
+}
+
+.noire-lookbook__card:hover .noire-lookbook__media img {
+  transform: scale(1.05);
+}
+
+.noire-lookbook__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.noire-lookbook__title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+}
+
+.noire-lookbook__sub {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}

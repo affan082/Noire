@@ -1,0 +1,35 @@
+.noire-wishlist-btn {
+  appearance: none;
+  border: 1px solid var(--color-border-subtle);
+  background-color: rgba(255, 255, 255, 0.88);
+  color: var(--color-accent);
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.noire-wishlist-btn--sm {
+  width: 34px;
+  height: 34px;
+}
+
+.noire-wishlist-btn--md {
+  height: 44px;
+  padding-inline: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.noire-wishlist-btn:hover,
+.noire-wishlist-btn.is-active {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-text-inverse);
+}

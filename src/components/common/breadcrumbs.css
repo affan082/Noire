@@ -1,0 +1,25 @@
+.noire-breadcrumbs {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-4);
+}
+
+.noire-breadcrumbs .breadcrumb {
+  margin-bottom: 0;
+}
+
+.noire-breadcrumbs .breadcrumb-item a {
+  color: var(--color-text-muted);
+  transition: color var(--transition-fast);
+}
+
+.noire-breadcrumbs .breadcrumb-item a:hover {
+  color: var(--color-accent);
+}
+
+.noire-breadcrumbs .breadcrumb-item.active {
+  color: var(--color-accent);
+  font-weight: 600;
+}

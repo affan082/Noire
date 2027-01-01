@@ -1,0 +1,39 @@
+.noire-qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-elevated);
+  height: 38px;
+  overflow: hidden;
+}
+
+.noire-qty__btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--color-accent);
+  width: 34px;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.noire-qty__btn:hover:not(:disabled) {
+  background-color: var(--color-bg);
+}
+
+.noire-qty__btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.noire-qty__value {
+  min-width: 28px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+}

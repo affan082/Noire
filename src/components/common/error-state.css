@@ -1,0 +1,22 @@
+.noire-error-state {
+  padding: var(--space-7) var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid rgba(140, 35, 35, 0.28);
+  border-radius: var(--radius-lg);
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+.noire-error-state__icon {
+  font-size: 2rem;
+  color: var(--color-danger);
+}
+
+.noire-error-state__title {
+  font-size: 1.05rem;
+  text-transform: uppercase;
+}
+
+.noire-error-state__msg {
+  font-size: 0.9rem;
+}

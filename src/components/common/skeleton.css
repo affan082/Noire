@@ -1,0 +1,40 @@
+.noire-skeleton-card {
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  padding: var(--space-2);
+}
+
+.noire-skeleton-card__media,
+.noire-skeleton-card__line {
+  background: linear-gradient(90deg, #dde0e4 25%, #eceef0 50%, #dde0e4 75%);
+  background-size: 200% 100%;
+  animation: noire-shimmer 1.4s infinite linear;
+  border-radius: var(--radius-sm);
+}
+
+.noire-skeleton-card__media {
+  aspect-ratio: 3 / 4;
+  margin-bottom: var(--space-3);
+}
+
+.noire-skeleton-card__line {
+  height: 12px;
+  margin-bottom: var(--space-2);
+}
+
+.noire-skeleton-card__line--lg {
+  width: 78%;
+}
+
+.noire-skeleton-card__line--sm {
+  width: 44%;
+}
+
+@keyframes noire-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

@@ -1,0 +1,18 @@
+.noire-policy-card {
+  max-width: 820px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 4vw, 3rem);
+}
+
+.noire-policy-card h2 {
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-2);
+}
+
+.noire-policy-card p {
+  font-size: 0.94rem;
+}

@@ -1,0 +1,54 @@
+.noire-mobile-menu__accordion .accordion-item {
+  background: transparent;
+  border-color: var(--color-border-subtle);
+}
+
+.noire-mobile-menu__accordion .accordion-button {
+  background: transparent;
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.85rem 0;
+  box-shadow: none;
+}
+
+.noire-mobile-menu__accordion .accordion-body {
+  padding: 0.25rem 0 1rem 0.5rem;
+}
+
+.noire-mobile-menu__all-link {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.noire-mobile-menu__link {
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text);
+  padding-block: 0.2rem;
+}
+
+.noire-mobile-menu__sublink {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.noire-mobile-menu__sublink:hover,
+.noire-mobile-menu__link:hover {
+  color: var(--color-accent);
+}
+
+.noire-mobile-menu__divider {
+  height: 1px;
+  background-color: var(--color-border-subtle);
+}

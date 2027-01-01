@@ -1,0 +1,104 @@
+.noire-dept-section {
+  padding-block: var(--space-7) var(--space-6);
+}
+
+.noire-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.noire-section-link {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  white-space: nowrap;
+  transition: opacity var(--transition-fast);
+}
+
+.noire-section-link:hover {
+  opacity: 0.65;
+}
+
+.noire-dept-card {
+  position: relative;
+  display: block;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border-subtle);
+  background-color: var(--color-surface);
+  aspect-ratio: 4 / 5;
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.noire-dept-card:hover {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.noire-dept-card__media {
+  position: absolute;
+  inset: 0;
+}
+
+.noire-dept-card__media img {
+  transition: transform var(--transition-slow);
+}
+
+.noire-dept-card:hover .noire-dept-card__media img {
+  transform: scale(1.05);
+}
+
+.noire-dept-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(17, 17, 17, 0.02) 38%, rgba(17, 17, 17, 0.78) 100%);
+}
+
+.noire-dept-card__content {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: var(--space-5);
+  color: var(--color-text-inverse);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.noire-dept-card__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.noire-dept-card__title {
+  font-size: 1.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--color-text-inverse);
+}
+
+.noire-dept-card__desc {
+  font-size: 0.84rem;
+  color: rgba(245, 246, 247, 0.82);
+  margin-bottom: 0.3rem;
+}
+
+.noire-dept-card__cta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}

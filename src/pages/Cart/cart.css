@@ -1,0 +1,19 @@
+.noire-cart-page__list {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+}
+
+.noire-cart-page__coupon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.noire-cart-page__coupon-input {
+  max-width: 340px;
+  border-radius: var(--radius-pill);
+  border-color: var(--color-border-subtle);
+}
