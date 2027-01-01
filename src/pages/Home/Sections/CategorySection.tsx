@@ -35,7 +35,7 @@ export const CategorySection = () => (
               <div className="noire-cat-tile__media">
                 <SafeImage src={tile.image} alt={tile.label} />
               </div>
-              <span className="noire-cat-tile__label">{tile.label}</span>
+              {/* <span className="noire-cat-tile__label">{tile.label}</span> */}
             </Link>
           </Col>
         ))}
